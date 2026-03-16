@@ -1,0 +1,100 @@
+---
+import ContactItem from "../ui/ContactItem.astro";
+
+const contactItems = [
+  {
+    label: "Telefon",
+    value: "+420 777 123 456",
+    href: "tel:+420777123456",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .84h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 15z"/></svg>`,
+  },
+  {
+    label: "E-mail",
+    value: "jan.major@majorfinance.cz",
+    href: "mailto:jan.major@majorfinance.cz",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>`,
+  },
+  {
+    label: "Adresa",
+    value: "Brno, Jihomoravský kraj",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+  },
+  {
+    label: "Provozní hodiny",
+    value: "Po – Pá: 9:00 – 18:00",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+  },
+];
+---
+
+<section id="kontakt" class="py-28 bg-white overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+      <!-- Left: CTA content -->
+      <div class="reveal from-left">
+        <div class="inline-flex items-center gap-2 text-gold-600 text-sm font-semibold uppercase tracking-widest mb-4">
+          <div class="w-6 h-px bg-gold-500"></div>
+          Kontakt
+        </div>
+
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 leading-tight mb-6">
+          Připraveni začít?<br />
+          <span class="text-gold-500">Ozvěte se mi.</span>
+        </h2>
+
+        <p class="text-gray-600 leading-relaxed mb-8 max-w-md">
+          První konzultace je zcela bezplatná a nezávazná. Rád se s vámi
+          setkám osobně v Brně nebo online. Stačí zavolat, napsat e-mail
+          nebo se ozvat přes LinkedIn.
+        </p>
+
+        <!-- Highlight box -->
+        <div class="flex items-start gap-4 bg-navy-900/4 border border-navy-900/8 rounded-2xl p-6 mb-8">
+          <div class="w-10 h-10 bg-gold-500/15 rounded-xl flex items-center justify-center shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gold-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <div>
+            <p class="font-bold text-navy-900 mb-1">Bezplatná první konzultace</p>
+            <p class="text-gray-500 text-sm leading-relaxed">
+              Probereme vaši situaci, cíle a možnosti – bez závazků a bez poplatků.
+              Vy rozhodujete, jestli budeme pokračovat.
+            </p>
+          </div>
+        </div>
+
+        <!-- LinkedIn CTA -->
+        <a
+          href="https://linkedin.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-3 border-2 border-navy-900 hover:bg-navy-900 text-navy-900 hover:text-white font-semibold px-6 py-3 rounded-xl transition-all duration-200 group"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/>
+            <rect x="2" y="9" width="4" height="12"/>
+            <circle cx="4" cy="4" r="2"/>
+          </svg>
+          Napsat přes LinkedIn
+        </a>
+      </div>
+
+      <!-- Right: contact cards -->
+      <div class="reveal from-right grid sm:grid-cols-2 gap-4">
+        {contactItems.map((item, i) => (
+          <ContactItem
+            icon={item.icon}
+            label={item.label}
+            value={item.value}
+            href={item.href}
+            delay={i + 1}
+          />
+        ))}
+      </div>
+
+    </div>
+  </div>
+</section>

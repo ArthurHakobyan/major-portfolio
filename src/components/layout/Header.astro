@@ -1,0 +1,130 @@
+---
+const navLinks = [
+  { href: "#o-mne",    label: "O mně" },
+  { href: "#sluzby",   label: "Služby" },
+  { href: "#postup",   label: "Postup" },
+  { href: "#kontakt",  label: "Kontakt" },
+];
+---
+
+<header
+  id="header"
+  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+>
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between h-18 py-4">
+
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-3 group">
+      <div class="w-9 h-9 bg-gold-500 rounded-lg flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-navy-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+          <polyline points="16 7 22 7 22 13"/>
+        </svg>
+      </div>
+      <span class="font-bold text-lg tracking-tight text-white">Jan Major</span>
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="hidden md:flex items-center gap-8">
+      {navLinks.map(link => (
+        <a
+          href={link.href}
+          class="text-sm font-medium text-white/80 hover:text-gold-400 transition-colors duration-200 relative after:absolute after:left-0 after:-bottom-0.5 after:w-0 after:h-px after:bg-gold-400 after:transition-all after:duration-300 hover:after:w-full"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Desktop CTA -->
+    <a
+      href="#kontakt"
+      class="hidden md:inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-400 text-navy-900 font-semibold text-sm px-5 py-2.5 rounded-lg transition-all duration-200 hover:shadow-lg hover:shadow-gold-500/25"
+    >
+      Sjednat schůzku
+    </a>
+
+    <!-- Hamburger -->
+    <button
+      id="ham-btn"
+      aria-label="Otevřít menu"
+      aria-expanded="false"
+      class="md:hidden flex flex-col items-center justify-center gap-[6px] w-10 h-10 rounded-lg text-white hover:bg-white/10 transition-colors"
+    >
+      <span class="ham-line ham-line-top"></span>
+      <span class="ham-line ham-line-mid"></span>
+      <span class="ham-line ham-line-bot"></span>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div
+    id="mobile-menu"
+    class="md:hidden overflow-hidden max-h-0 transition-all duration-400 ease-in-out"
+    style="transition: max-height 0.4s cubic-bezier(0.16,1,0.3,1), opacity 0.3s ease; opacity: 0;"
+  >
+    <nav class="flex flex-col px-6 pb-6 pt-2 gap-1">
+      {navLinks.map(link => (
+        <a
+          href={link.href}
+          class="mobile-nav-link text-white/90 hover:text-gold-400 hover:bg-white/5 font-medium py-3 px-3 rounded-lg transition-all duration-200 text-base"
+        >
+          {link.label}
+        </a>
+      ))}
+      <a
+        href="#kontakt"
+        class="mobile-nav-link mt-3 bg-gold-500 hover:bg-gold-400 text-navy-900 font-semibold py-3 px-4 rounded-lg text-center transition-colors duration-200"
+      >
+        Sjednat schůzku
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header    = document.getElementById("header")!;
+  const hamBtn    = document.getElementById("ham-btn")!;
+  const mobileMenu = document.getElementById("mobile-menu")!;
+  let   menuOpen  = false;
+
+  // Scroll: background blur
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 20) {
+      header.classList.add("bg-navy-950/95", "backdrop-blur-md", "shadow-lg", "shadow-black/20");
+      header.classList.remove("bg-transparent");
+    } else {
+      header.classList.remove("bg-navy-950/95", "backdrop-blur-md", "shadow-lg", "shadow-black/20");
+      header.classList.add("bg-transparent");
+    }
+  });
+  // Initial state
+  header.classList.add("bg-transparent");
+
+  // Hamburger toggle
+  hamBtn.addEventListener("click", () => {
+    menuOpen = !menuOpen;
+    hamBtn.setAttribute("aria-expanded", String(menuOpen));
+    hamBtn.classList.toggle("ham-open", menuOpen);
+
+    if (menuOpen) {
+      mobileMenu.style.maxHeight = mobileMenu.scrollHeight + "px";
+      mobileMenu.style.opacity   = "1";
+      header.classList.add("bg-navy-950/95", "backdrop-blur-md");
+    } else {
+      mobileMenu.style.maxHeight = "0";
+      mobileMenu.style.opacity   = "0";
+    }
+  });
+
+  // Close on link click
+  document.querySelectorAll(".mobile-nav-link").forEach(link => {
+    link.addEventListener("click", () => {
+      menuOpen = false;
+      hamBtn.setAttribute("aria-expanded", "false");
+      hamBtn.classList.remove("ham-open");
+      mobileMenu.style.maxHeight = "0";
+      mobileMenu.style.opacity   = "0";
+    });
+  });
+</script>

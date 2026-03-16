@@ -1,0 +1,86 @@
+---
+const currentYear = new Date().getFullYear();
+
+const links = [
+  { href: "#o-mne",   label: "O mně" },
+  { href: "#sluzby",  label: "Služby" },
+  { href: "#postup",  label: "Postup" },
+  { href: "#kontakt", label: "Kontakt" },
+];
+---
+
+<footer class="bg-navy-950 border-t border-white/5">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-14">
+
+    <div class="grid md:grid-cols-3 gap-12 mb-12">
+
+      <!-- Brand -->
+      <div>
+        <a href="#" class="flex items-center gap-3 mb-4 w-fit">
+          <div class="w-9 h-9 bg-gold-500 rounded-lg flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-navy-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+              <polyline points="16 7 22 7 22 13"/>
+            </svg>
+          </div>
+          <span class="font-bold text-lg text-white">Jan Major</span>
+        </a>
+        <p class="text-white/40 text-sm leading-relaxed max-w-xs">
+          Certifikovaný finanční poradce z Brna. Pomáhám lidem
+          investovat chytřeji a žít s větší finanční jistotou.
+        </p>
+      </div>
+
+      <!-- Nav links -->
+      <div>
+        <p class="text-white/60 text-xs font-semibold uppercase tracking-widest mb-5">Navigace</p>
+        <ul class="space-y-3">
+          {links.map(link => (
+            <li>
+              <a href={link.href} class="text-white/40 hover:text-gold-400 text-sm transition-colors duration-200">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <p class="text-white/60 text-xs font-semibold uppercase tracking-widest mb-5">Kontakt</p>
+        <ul class="space-y-3">
+          <li class="flex items-center gap-2.5 text-white/40 text-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-gold-500/60 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .84h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 15z"/>
+            </svg>
+            <a href="tel:+420777123456" class="hover:text-gold-400 transition-colors">+420 777 123 456</a>
+          </li>
+          <li class="flex items-center gap-2.5 text-white/40 text-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-gold-500/60 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+            </svg>
+            <a href="mailto:jan.major@majorfinance.cz" class="hover:text-gold-400 transition-colors">jan.major@majorfinance.cz</a>
+          </li>
+          <li class="flex items-center gap-2.5 text-white/40 text-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-gold-500/60 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+            </svg>
+            Brno, Jihomoravský kraj
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="border-t border-white/5 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <p class="text-white/25 text-xs">
+        &copy; {currentYear} Jan Major – Finanční poradenství. Všechna práva vyhrazena.
+      </p>
+      <p class="text-white/20 text-xs">
+        Nezávislé finanční poradenství · IČO: 123 45 678
+      </p>
+    </div>
+
+  </div>
+</footer>

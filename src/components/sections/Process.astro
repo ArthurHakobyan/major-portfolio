@@ -1,0 +1,75 @@
+---
+import ProcessStep from "../ui/ProcessStep.astro";
+
+const steps = [
+  {
+    title: "Bezplatná konzultace",
+    description: "Nezávazné setkání, kde se vzájemně poznáme a probereme vaši aktuální finanční situaci a cíle.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>`,
+  },
+  {
+    title: "Důkladná analýza",
+    description: "Hloubkový rozbor vašich příjmů, výdajů, závazků, majetku a rizikového profilu.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`,
+  },
+  {
+    title: "Individuální strategie",
+    description: "Návrh konkrétního finančního plánu šitého na míru vašim potřebám, cílům a časovému horizontu.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>`,
+  },
+  {
+    title: "Realizace a monitoring",
+    description: "Implementace dohodnutých řešení a pravidelné sledování výsledků s možností průběžných úprav.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 3h6v6"/></svg>`,
+  },
+];
+---
+
+<section id="postup" class="py-28 bg-white overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+    <!-- Header -->
+    <div class="text-center mb-20 reveal">
+      <div class="inline-flex items-center gap-2 text-gold-600 text-sm font-semibold uppercase tracking-widest mb-4">
+        <div class="w-6 h-px bg-gold-500"></div>
+        Jak to funguje
+        <div class="w-6 h-px bg-gold-500"></div>
+      </div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mb-4">
+        Čtyři kroky ke finanční jistotě
+      </h2>
+      <p class="text-gray-500 text-lg max-w-xl mx-auto leading-relaxed">
+        Jednoduchý a transparentní proces, který vás provede od
+        první konzultace až k realizaci vašeho plánu.
+      </p>
+    </div>
+
+    <!-- Steps -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-6">
+      {steps.map((step, i) => (
+        <ProcessStep
+          step={i + 1}
+          title={step.title}
+          description={step.description}
+          icon={step.icon}
+          isLast={i === steps.length - 1}
+          delay={i + 1}
+        />
+      ))}
+    </div>
+
+    <!-- CTA -->
+    <div class="reveal mt-16 text-center">
+      <a
+        href="#kontakt"
+        class="inline-flex items-center gap-2.5 bg-navy-900 hover:bg-navy-800 text-white font-semibold px-8 py-4 rounded-xl transition-all duration-200 hover:shadow-xl hover:shadow-navy-900/20 hover:-translate-y-0.5"
+      >
+        Začít první krok zdarma
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+
+  </div>
+</section>

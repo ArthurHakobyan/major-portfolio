@@ -1,0 +1,82 @@
+---
+const credentials = [
+  { label: "Certifikace", value: "CFP® – Certified Financial Planner" },
+  { label: "Vzdělání",    value: "Ekonomická fakulta MU Brno" },
+  { label: "Člen",        value: "Asociace finančních poradců ČR" },
+  { label: "Působení",    value: "Brno a Jihomoravský kraj" },
+];
+---
+
+<section id="o-mne" class="py-28 bg-white overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+    <div class="grid lg:grid-cols-2 gap-20 items-center">
+
+      <!-- Left: photo placeholder + badge -->
+      <div class="reveal from-left relative">
+        <div class="relative">
+          <!-- Photo placeholder -->
+          <div class="aspect-[4/5] max-w-sm mx-auto lg:mx-0 bg-gradient-to-br from-navy-800 to-navy-950 rounded-3xl overflow-hidden flex items-end justify-center">
+            <!-- Silhouette placeholder -->
+            <div class="absolute inset-0 flex items-center justify-center opacity-10">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-64 h-64 text-white" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+              </svg>
+            </div>
+            <!-- Gradient overlay -->
+            <div class="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-navy-950/80 to-transparent"></div>
+            <div class="relative z-10 pb-8 text-center">
+              <p class="text-white font-bold text-xl">Jan Major</p>
+              <p class="text-gold-400 text-sm font-medium">Finanční poradce</p>
+            </div>
+          </div>
+
+          <!-- Experience badge -->
+          <div class="absolute -bottom-6 -right-6 lg:-right-8 bg-gold-500 rounded-2xl px-6 py-5 shadow-2xl shadow-gold-500/30">
+            <p class="text-navy-900 font-extrabold text-3xl leading-none">15+</p>
+            <p class="text-navy-900/80 text-xs font-semibold mt-1 uppercase tracking-wider">Let praxe</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: content -->
+      <div class="reveal from-right">
+        <div class="inline-flex items-center gap-2 text-gold-600 text-sm font-semibold uppercase tracking-widest mb-4">
+          <div class="w-6 h-px bg-gold-500"></div>
+          O mně
+        </div>
+
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 leading-tight mb-6">
+          Váš partner pro finanční<br />
+          <span class="text-gold-500">jistotu a růst</span>
+        </h2>
+
+        <p class="text-gray-600 leading-relaxed mb-5">
+          Jmenuji se Jan Major a jsem nezávislý finanční poradce z Brna s více než
+          patnáctiletou praxí v oblasti osobních financí, investic a finančního plánování.
+          Pracuji výhradně ve prospěch svých klientů – bez závislosti na konkrétních
+          produktech nebo institucích.
+        </p>
+        <p class="text-gray-600 leading-relaxed mb-10">
+          Věřím, že každý klient si zaslouží individuální přístup. Proto vždy začínám
+          důkladnou analýzou vaší situace a teprve poté navrhuji konkrétní řešení.
+          Transparentnost, dlouhodobý vztah a výsledky – to jsou mé priority.
+        </p>
+
+        <!-- Credentials -->
+        <div class="grid sm:grid-cols-2 gap-4">
+          {credentials.map((item, i) => (
+            <div class={`flex gap-3 p-4 rounded-xl bg-gray-50 border border-gray-100 reveal reveal-delay-${i + 1}`}>
+              <div class="w-1.5 h-full min-h-8 bg-gold-500 rounded-full shrink-0 mt-0.5"></div>
+              <div>
+                <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-0.5">{item.label}</p>
+                <p class="text-sm font-medium text-navy-900">{item.value}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

@@ -1,0 +1,70 @@
+---
+import ServiceCard from "../ui/ServiceCard.astro";
+
+const services = [
+  {
+    title: "Finanční plánování",
+    description: "Komplexní plán pro dosažení vašich finančních cílů. Od sestavení rozpočtu až po dlouhodobou strategii budování majetku.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 8h10M7 12h6"/></svg>`,
+  },
+  {
+    title: "Investiční poradenství",
+    description: "Navrhuji investiční strategie přizpůsobené vašemu profilu, horizontu a toleranci rizika. Akcie, dluhopisy, ETF a alternativy.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>`,
+  },
+  {
+    title: "Správa portfolia",
+    description: "Průběžné sledování a rebalancování vašeho investičního portfolia tak, aby odpovídalo vašim cílům a aktuální situaci na trzích.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M21.21 15.89A10 10 0 118 2.83"/><path d="M22 12A10 10 0 0012 2v10z"/></svg>`,
+  },
+  {
+    title: "Penzijní příprava",
+    description: "Pomáhám klientům připravit se na důstojný důchod. Státní penze, penzijní spoření, DIP a soukromé investice do budoucna.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+  },
+  {
+    title: "Pojistné poradenství",
+    description: "Analýza a optimalizace pojistné ochrany – životní, úrazové, nemocenské a majetkové pojištění pro vás i vaši rodinu.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+  },
+  {
+    title: "Daňová optimalizace",
+    description: "Legální minimalizace daňové zátěže prostřednictvím správné struktury investic, odpočtů a využití dostupných daňových výhod.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>`,
+  },
+];
+---
+
+<section id="sluzby" class="py-28 bg-gray-50 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+    <!-- Header -->
+    <div class="text-center mb-16 reveal">
+      <div class="inline-flex items-center gap-2 text-gold-600 text-sm font-semibold uppercase tracking-widest mb-4">
+        <div class="w-6 h-px bg-gold-500"></div>
+        Služby
+        <div class="w-6 h-px bg-gold-500"></div>
+      </div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mb-4">
+        Co pro vás mohu udělat
+      </h2>
+      <p class="text-gray-500 text-lg max-w-xl mx-auto leading-relaxed">
+        Nabízím komplexní finanční poradenství přizpůsobené
+        vašim potřebám a životní situaci.
+      </p>
+    </div>
+
+    <!-- Grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {services.map((service, i) => (
+        <ServiceCard
+          icon={service.icon}
+          title={service.title}
+          description={service.description}
+          delay={(i % 3) + 1}
+        />
+      ))}
+    </div>
+
+  </div>
+</section>
